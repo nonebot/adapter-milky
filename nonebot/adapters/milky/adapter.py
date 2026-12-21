@@ -118,7 +118,8 @@ class Adapter(BaseAdapter):
             except Exception as e:
                 log(
                     "ERROR",
-                    f"<r><bg #f8bbd0>Bad url {info.ws_url()!s} in milky forward websocket config</bg #f8bbd0></r>",
+                    "<r><bg #f8bbd0>Bad url "
+                    f"{info.ws_url().with_query(None)!s} in milky forward websocket config</bg #f8bbd0></r>",
                     e,
                 )
 
@@ -175,6 +176,7 @@ class Adapter(BaseAdapter):
         headers = {}
         ws_url = client.ws_url()
         request = Request("GET", ws_url, headers=headers, timeout=30.0)
+        ws_url = ws_url.with_query(None)  # the query holds the access token: keep it out of the logs
 
         bot: Bot | None = None
 
